@@ -752,7 +752,7 @@ def build_document() -> DocumentBuilder:
         ("Mobile", "Flutter · React Native · Android/Kotlin · iOS/Swift"),
         ("Backend & Data", "Java · Python · PHP · PostgreSQL · Firebase · MySQL · SQLite · Hive"),
         ("Delivery & Tooling", "Team planning · Code review · Docker · Git · GitHub · Azure · Bitbucket"),
-        ("Languages", "Vietnamese — Native · English — B2, reading & writing"),
+        ("Languages", "Vietnamese — Native · English — technical reading & asynchronous text communication"),
     ):
         builder.add_skill(skills, title, values)
     builder.section_heading(skills, "Education", before=65)
@@ -783,7 +783,7 @@ def build_document() -> DocumentBuilder:
     )
     builder.paragraph(
         skills,
-        "English B2 CEFR · 2021",
+        "English — technical reading & asynchronous text communication",
         size=16,
         color=MUTED,
         after=0,
@@ -793,7 +793,7 @@ def build_document() -> DocumentBuilder:
     builder.section_heading(body, "Project Experience", before=110)
     banking = builder.table(body, [5020, 160, 5026], cell_margin=0)
     banking_row = builder.row(banking)
-    gpbank = builder.cell(
+    smartsme = builder.cell(
         banking_row,
         5020,
         fill=WHITE,
@@ -803,7 +803,7 @@ def build_document() -> DocumentBuilder:
     )
     spacer = builder.cell(banking_row, 160, margins=(0, 0, 0, 0))
     builder.paragraph(spacer, "", size=2, after=0, line=20)
-    smartsme = builder.cell(
+    neobiz = builder.cell(
         banking_row,
         5026,
         fill=WHITE,
@@ -812,27 +812,26 @@ def build_document() -> DocumentBuilder:
         left_accent=BLUE,
     )
     builder.add_project_card(
-        gpbank,
-        name="GPBank Biz",
-        product_type="Corporate Digital Banking Mobile App · Associated with VPBank",
-        meta="Project team ≈10  ·  Mobile team 1  ·  Sole Mobile Engineer",
-        scope="Owned the iOS and Android app end-to-end, from initial development through handover and maintenance.",
-        technologies="iOS · Android",
-        technology_label="Platforms",
-        date="2025–Aug 2026",
-        app_store="https://apps.apple.com/us/app/gpbank-biz/id6760635421?l=vi",
-        google_play="https://play.google.com/store/apps/details?id=com.gpbank.cmbapp&hl=gsw&pli=1",
-    )
-    builder.add_project_card(
         smartsme,
         name="VPBank SmartSME",
         product_type="Digital banking for small and medium-sized businesses",
         meta="Project team 20  ·  Mobile team 6  ·  Mobile Developer",
-        scope="Developing mobile features for SmartSME as part of a six-developer mobile team.",
+        scope="Currently developing mobile features using Swift as part of the six-developer mobile team.",
         technologies="Swift",
         date="Current",
         app_store="https://apps.apple.com/vn/app/smartsme/id6742097505",
         google_play="https://play.google.com/store/apps/details?id=com.vpbank.smartsme&hl=vi",
+    )
+    builder.add_project_card(
+        neobiz,
+        name="VPBank NeoBiz Plus",
+        product_type="Digital banking for business customers",
+        meta="Project team 20  ·  Mobile team 6  ·  Mobile Developer",
+        scope="Primary responsibility for deposits, reporting, and secure login flows; contributed to supporting modules across the mobile app.",
+        technologies="Flutter · iOS/Swift",
+        date="2025",
+        app_store="https://apps.apple.com/vn/app/vpbank-neobiz-plus/id1659613560",
+        google_play="https://play.google.com/store/apps/details?id=com.vpbank.mobileappcmp&hl=vi",
     )
 
     builder.page_break()
@@ -931,6 +930,10 @@ def build_document() -> DocumentBuilder:
     other = builder.table(body, [5020, 160, 5026], cell_margin=0)
     other_projects = [
         (
+            "GPBank Biz",
+            "2025–Aug 2026 · Completed · Sole Mobile Engineer · Corporate digital banking · iOS & Android",
+        ),
+        (
             "AI Review Engine",
             "2026 · Creator & Lead · Enterprise AI code review & AST gate · Docker, Python, AST",
         ),
@@ -947,7 +950,7 @@ def build_document() -> DocumentBuilder:
             "2021–2022 · Mobile Developer · Operations & E-commerce apps · Flutter",
         ),
     ]
-    for row_index in range(2):
+    for row_index in range((len(other_projects) + 1) // 2):
         other_row = builder.row(other)
         for column_index in range(3):
             if column_index == 1:
@@ -955,6 +958,13 @@ def build_document() -> DocumentBuilder:
                 builder.paragraph(gap, "", size=2, after=0, line=20)
                 continue
             project_index = row_index * 2 + (0 if column_index == 0 else 1)
+            if project_index >= len(other_projects):
+                builder.cell(
+                    other_row,
+                    5020 if column_index == 0 else 5026,
+                    margins=(0, 0, 0, 0),
+                )
+                continue
             compact = builder.cell(
                 other_row,
                 5020 if column_index == 0 else 5026,
