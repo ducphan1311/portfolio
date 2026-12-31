@@ -711,7 +711,7 @@ def build_document() -> DocumentBuilder:
             "Software Engineer",
             "VPBank",
             "Jul 2025 — Present",
-            "Delivering corporate mobile banking, including GPBank Biz (2025–Aug 2026) and current SmartSME development with Swift.",
+            "Delivered GPBank Biz from 2025 to Aug 2026 (completed); currently developing SmartSME with Swift.",
         ),
         (
             "Mobile Team Lead",
