@@ -711,7 +711,7 @@ def build_document() -> DocumentBuilder:
             "Software Engineer",
             "VPBank",
             "Jul 2025 — Present",
-            "Mobile development across Flutter, Android/Kotlin, and iOS/Swift.",
+            "Delivering corporate mobile banking, including GPBank Biz (2025–Aug 2026) and current SmartSME development with Swift.",
         ),
         (
             "Mobile Team Lead",
@@ -803,7 +803,7 @@ def build_document() -> DocumentBuilder:
     )
     spacer = builder.cell(banking_row, 160, margins=(0, 0, 0, 0))
     builder.paragraph(spacer, "", size=2, after=0, line=20)
-    neobiz = builder.cell(
+    smartsme = builder.cell(
         banking_row,
         5026,
         fill=WHITE,
@@ -819,20 +819,20 @@ def build_document() -> DocumentBuilder:
         scope="Owned the iOS and Android app end-to-end, from initial development through handover and maintenance.",
         technologies="iOS · Android",
         technology_label="Platforms",
-        date="Current",
+        date="2025–Aug 2026",
         app_store="https://apps.apple.com/us/app/gpbank-biz/id6760635421?l=vi",
         google_play="https://play.google.com/store/apps/details?id=com.gpbank.cmbapp&hl=gsw&pli=1",
     )
     builder.add_project_card(
-        neobiz,
-        name="VPBank NeoBiz Plus",
-        product_type="Digital banking for businesses",
+        smartsme,
+        name="VPBank SmartSME",
+        product_type="Digital banking for small and medium-sized businesses",
         meta="Project team 20  ·  Mobile team 6  ·  Mobile Developer",
-        scope="Developed deposit, reporting, and secure authentication features; contributed to additional app modules.",
-        technologies="Flutter · iOS/Swift",
-        date="2025",
-        app_store="https://apps.apple.com/vn/app/vpbank-neobiz-plus/id1659613560",
-        google_play="https://play.google.com/store/apps/details?id=com.vpbank.mobileappcmp&hl=vi",
+        scope="Developing mobile features for SmartSME as part of a six-developer mobile team.",
+        technologies="Swift",
+        date="Current",
+        app_store="https://apps.apple.com/vn/app/smartsme/id6742097505",
+        google_play="https://play.google.com/store/apps/details?id=com.vpbank.smartsme&hl=vi",
     )
 
     builder.page_break()
@@ -940,7 +940,7 @@ def build_document() -> DocumentBuilder:
         ),
         (
             "Ebond",
-            "2024–2025 · Team Lead · POS tech research · Flutter, Java, Kafka, .NET · Team 25",
+            "2024–2025 · Team Lead · CDC data engineering with PostgreSQL, Kafka, Flink & Java · Team 25",
         ),
         (
             "ACCS & Tan Viet Book",
